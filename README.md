@@ -41,6 +41,9 @@ mccm/
 ├── crystal_robustness.py       抗负载干扰性实测
 ├── crystal_concurrency.py      并发加速比实测（线程池 / 进程池）
 ├── crystal_fade_undo.py        撤销语义对并发的影响（淡出 vs 硬删除）
+├── julia/
+│   ├── mccm_fast.jl            Julia 高性能实现（增量 owner + 单调剪枝 + lerp 预测）
+│   └── run_experiment.jl       正确性 / 加速比 / 剪枝 / lerp 实测
 ├── docs/
 │   └── MODEL.zh-CN.md          完整形式化模型（定义 / 不变量 / 定理 / 边界 / 相关工作）
 └── examples/
@@ -51,13 +54,21 @@ mccm/
 ## 复现
 
 依赖：Python 3.11+，`numpy`。动画示例额外需要 `manim`。
+Julia 版需要 Julia 1.9+（建议 `-t 8` 多线程）。
 
 ```bash
 python crystal_model.py        # 验证三条不变量 + 失效边界
 python crystal_robustness.py   # 抗负载干扰性（结果层 + 性能层）
 python crystal_concurrency.py  # 并发加速比
 python crystal_fade_undo.py    # 撤销语义对比
+julia --startup-file=no -t 8 julia/run_experiment.jl   # Julia 高性能实现
 ```
+
+Julia 版利用结晶网络的单调性质做了三项优化（详见 `julia/mccm_fast.jl` 文件头）：
+
+- **增量 owner**：`owner = argmin B` 随认领单调下降，写时一次比较即可维护，读 O(1)；
+- **单调剪枝**：劣于当前 owner 的认领永不成为 owner，直接跳过（实测跳过约 66.7%）；
+- **线性插值预测**：owner priority 是单调阶梯，`lerp` 外推比"保持不变"更接近真实下一值。
 
 核心验证输出（摘要）：
 
