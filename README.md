@@ -93,11 +93,6 @@ python crystal_fade_undo.py    # 撤销语义对比
 所有实验结果均由作者在本地实际运行验证。这是一个探索性的study，不是经过同行评审的正式发表工作，
 欢迎指正与讨论。
 
-## 作者
-
-朱林丰（Linfeng Zhu）— 龙岩学院 数学与信息工程学院 计算机科学与技术 2024 级
-GitHub: https://github.com/zl764
-
 ## 许可证
 
 MIT — 见 [LICENSE](LICENSE)。
