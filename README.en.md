@@ -51,7 +51,8 @@ mccm/
 │   ├── lerp_predict_k.jl         Predicting K* with linear interpolation
 │   ├── growing_fold.jl           Folding + K* in a continuously growing network
 │   ├── adaptive_fold.jl          Content-adaptive folding (bright vs. dark regions)
-│   └── transpose_reuse.jl        Transpose-and-reuse: isomorphism and its limits
+│   ├── transpose_reuse.jl        Transpose-and-reuse: isomorphism and its limits
+│   └── mccm_3d.jl                3D voxel grid: invariants / parallelism / folding
 ├── docs/                         Each document has both .en.md and .zh-CN.md versions
 │   ├── OVERVIEW.en.md            Full exploration overview (23 questions, findings, guide)
 │   ├── MODEL.en.md               Formal model (definitions / invariants / theorems / related work)
@@ -59,7 +60,8 @@ mccm/
 │   ├── GROWING.en.md             Continuous-growth experiments
 │   ├── ADAPTIVE_FOLD.en.md       Bright/dark adaptive folding
 │   ├── TRANSPOSE_REUSE.en.md     Transpose-and-reuse experiments
-│   └── *.zh-CN.md                Chinese versions of all six documents
+│   ├── MCCM_3D.en.md             Can MCCM be used for 3D generation?
+│   └── *.zh-CN.md                Chinese versions of all seven documents
 └── examples/
     ├── crystal_growth.py         Manim: dendrite / polycrystal / comparison animations
     └── lerp_discrete.py          Discrete linear interpolation (cf. C's `i/n` sampling)
@@ -135,6 +137,7 @@ The core ideas, formal definitions, algorithm design, and conclusions were propo
 - Continuous growth: [`docs/GROWING.en.md`](docs/GROWING.en.md) · [`中文版`](docs/GROWING.zh-CN.md)
 - Adaptive folding: [`docs/ADAPTIVE_FOLD.en.md`](docs/ADAPTIVE_FOLD.en.md) · [`中文版`](docs/ADAPTIVE_FOLD.zh-CN.md)
 - Transpose and reuse: [`docs/TRANSPOSE_REUSE.en.md`](docs/TRANSPOSE_REUSE.en.md) · [`中文版`](docs/TRANSPOSE_REUSE.zh-CN.md)
+- 3D generation: [`docs/MCCM_3D.en.md`](docs/MCCM_3D.en.md) · [`中文版`](docs/MCCM_3D.zh-CN.md)
 
 ## License
 
