@@ -53,7 +53,8 @@ mccm/
 │   ├── adaptive_fold.jl          Content-adaptive folding (bright vs. dark regions)
 │   ├── transpose_reuse.jl        Transpose-and-reuse: isomorphism and its limits
 │   ├── mccm_3d.jl                3D voxel grid: invariants / parallelism / folding
-│   └── fold_limits.jl            Folding limits: mathematical / semantic / information
+│   ├── fold_limits.jl            Folding limits: mathematical / semantic / information
+│   └── transpose_vs_fold.jl      Transpose (lossless) vs fold (lossy)
 ├── docs/                         Each document has both .en.md and .zh-CN.md versions
 │   ├── OVERVIEW.en.md            Full exploration overview (23 questions, findings, guide)
 │   ├── MODEL.en.md               Formal model (definitions / invariants / theorems / related work)
@@ -63,7 +64,7 @@ mccm/
 │   ├── TRANSPOSE_REUSE.en.md     Transpose-and-reuse experiments
 │   ├── MCCM_3D.en.md             Can MCCM be used for 3D generation?
 │   ├── FOLD_LIMITS.en.md         Does folding have a limit?
-│   └── *.zh-CN.md                Chinese versions of all eight documents
+│   └── *.zh-CN.md                Chinese versions of all nine documents
 └── examples/
     ├── crystal_growth.py         Manim: dendrite / polycrystal / comparison animations
     └── lerp_discrete.py          Discrete linear interpolation (cf. C's `i/n` sampling)
@@ -143,6 +144,7 @@ The core ideas, formal definitions, algorithm design, and conclusions were propo
 - Transpose and reuse: [`docs/TRANSPOSE_REUSE.en.md`](docs/TRANSPOSE_REUSE.en.md) · [`中文版`](docs/TRANSPOSE_REUSE.zh-CN.md)
 - 3D generation: [`docs/MCCM_3D.en.md`](docs/MCCM_3D.en.md) · [`中文版`](docs/MCCM_3D.zh-CN.md)
 - Folding limits: [`docs/FOLD_LIMITS.en.md`](docs/FOLD_LIMITS.en.md) · [`中文版`](docs/FOLD_LIMITS.zh-CN.md)
+- Transpose vs fold: [`docs/TRANSPOSE_VS_FOLD.en.md`](docs/TRANSPOSE_VS_FOLD.en.md) · [`中文版`](docs/TRANSPOSE_VS_FOLD.zh-CN.md)
 
 ## License
 
