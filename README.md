@@ -1,5 +1,7 @@
 # MCCM — 单调结晶并发模型
 
+[English](README.en.md) | 中文
+
 > Monotonic Crystal Concurrency Model — 把"结晶网络生长"抽象成一个**无锁、无协调、可收敛**的并发模型。
 
 用一句话说清：**单调性 + 空间分区 + 确定性仲裁 = 一个带优先级的 grow-only 空间分区 CRDT**。
@@ -103,6 +105,12 @@ Julia 版利用结晶网络的单调性质做了三项优化（详见 `julia/mcc
 代码的编写、实验脚本的实现、文档撰写与配图整理过程中使用了 AI 助手（WorkBuddy AI）辅助。
 所有实验结果均由作者在本地实际运行验证。这是一个探索性的study，不是经过同行评审的正式发表工作，
 欢迎指正与讨论。
+
+## 链接
+
+- GitHub: https://github.com/zl764/mccm
+- Gitee 镜像: https://gitee.com/z_1234987/mccm
+- 探索总览: [`docs/OVERVIEW.zh-CN.md`](docs/OVERVIEW.zh-CN.md)
 
 ## 许可证
 
