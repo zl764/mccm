@@ -52,19 +52,21 @@ mccm/
 │   ├── growing_fold.jl           Folding + K* in a continuously growing network
 │   ├── adaptive_fold.jl          Content-adaptive folding (bright vs. dark regions)
 │   └── transpose_reuse.jl        Transpose-and-reuse: isomorphism and its limits
-├── docs/
-│   ├── OVERVIEW.zh-CN.md         Full exploration overview (23 questions, findings, guide)
-│   ├── MODEL.zh-CN.md            Formal model (definitions / invariants / theorems / related work)
-│   ├── FOLDING.zh-CN.md          Folding + K* experiments
-│   ├── GROWING.zh-CN.md          Continuous-growth experiments
-│   ├── ADAPTIVE_FOLD.zh-CN.md    Bright/dark adaptive folding
-│   └── TRANSPOSE_REUSE.zh-CN.md  Transpose-and-reuse experiments
+├── docs/                         Each document has both .en.md and .zh-CN.md versions
+│   ├── OVERVIEW.en.md            Full exploration overview (23 questions, findings, guide)
+│   ├── MODEL.en.md               Formal model (definitions / invariants / theorems / related work)
+│   ├── FOLDING.en.md             Folding + K* experiments
+│   ├── GROWING.en.md             Continuous-growth experiments
+│   ├── ADAPTIVE_FOLD.en.md       Bright/dark adaptive folding
+│   ├── TRANSPOSE_REUSE.en.md     Transpose-and-reuse experiments
+│   └── *.zh-CN.md                Chinese versions of all six documents
 └── examples/
     ├── crystal_growth.py         Manim: dendrite / polycrystal / comparison animations
     └── lerp_discrete.py          Discrete linear interpolation (cf. C's `i/n` sampling)
 ```
 
-> Note: the detailed documents are currently written in Chinese. `docs/OVERVIEW.zh-CN.md` is the single entry point that indexes the whole exploration.
+> All six detailed documents are available in both English (`.en.md`) and Chinese (`.zh-CN.md`).
+> `docs/OVERVIEW.en.md` is the single entry point indexing the whole exploration.
 
 ## Reproduction
 
@@ -127,7 +129,12 @@ The core ideas, formal definitions, algorithm design, and conclusions were propo
 
 - GitHub: https://github.com/zl764/mccm
 - Gitee mirror: https://gitee.com/z_1234987/mccm
-- Full exploration overview: [`docs/OVERVIEW.zh-CN.md`](docs/OVERVIEW.zh-CN.md)
+- Full exploration overview: [`docs/OVERVIEW.en.md`](docs/OVERVIEW.en.md) · [`中文版`](docs/OVERVIEW.zh-CN.md)
+- Formal model: [`docs/MODEL.en.md`](docs/MODEL.en.md) · [`中文版`](docs/MODEL.zh-CN.md)
+- Folding / K\*: [`docs/FOLDING.en.md`](docs/FOLDING.en.md) · [`中文版`](docs/FOLDING.zh-CN.md)
+- Continuous growth: [`docs/GROWING.en.md`](docs/GROWING.en.md) · [`中文版`](docs/GROWING.zh-CN.md)
+- Adaptive folding: [`docs/ADAPTIVE_FOLD.en.md`](docs/ADAPTIVE_FOLD.en.md) · [`中文版`](docs/ADAPTIVE_FOLD.zh-CN.md)
+- Transpose and reuse: [`docs/TRANSPOSE_REUSE.en.md`](docs/TRANSPOSE_REUSE.en.md) · [`中文版`](docs/TRANSPOSE_REUSE.zh-CN.md)
 
 ## License
 
