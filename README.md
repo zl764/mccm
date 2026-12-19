@@ -52,7 +52,8 @@ mccm/
 │   ├── growing_fold.jl         持续生长：折叠 vs 预测 K* 的长期表现
 │   ├── adaptive_fold.jl        自适应折叠（亮处 / 暗处）
 │   ├── transpose_reuse.jl      转置复用晶格：同构性与边界
-│   └── mccm_3d.jl              3D 体素网格：不变量 / 并行 / 折叠验证
+│   ├── mccm_3d.jl              3D 体素网格：不变量 / 并行 / 折叠验证
+│   └── fold_limits.jl          折叠上限：数学 / 语义 / 信息三层边界
 ├── docs/                       每份文档均有 .en.md 与 .zh-CN.md 中英双版
 │   ├── OVERVIEW.zh-CN.md       探索总览（23 个追问 / 三条主线 / 决策指南）
 │   ├── MODEL.zh-CN.md          完整形式化模型（定义 / 不变量 / 定理 / 边界 / 相关工作）
@@ -61,7 +62,8 @@ mccm/
 │   ├── ADAPTIVE_FOLD.zh-CN.md  亮暗自适应折叠
 │   ├── TRANSPOSE_REUSE.zh-CN.md 转置复用实验
 │   ├── MCCM_3D.zh-CN.md        MCCM 能否用于 3D 生成
-│   └── *.en.md                 上述七份文档的英文版
+│   ├── FOLD_LIMITS.zh-CN.md    折叠的上限在哪
+│   └── *.en.md                 上述八份文档的英文版
 └── examples/
     ├── crystal_growth.py       Manim：枝晶 / 多晶 / 对照动画
     └── lerp_discrete.py        离散线性插值（对照 C 的 `i/n` 采样）
@@ -77,7 +79,16 @@ python crystal_model.py        # 验证三条不变量 + 失效边界
 python crystal_robustness.py   # 抗负载干扰性（结果层 + 性能层）
 python crystal_concurrency.py  # 并发加速比
 python crystal_fade_undo.py    # 撤销语义对比
-julia --startup-file=no -t 8 julia/run_experiment.jl   # Julia 高性能实现
+
+julia --startup-file=no -t 8 julia/run_experiment.jl
+julia --startup-file=no -t 8 julia/fold_large.jl
+julia --startup-file=no -t 8 julia/fold_kstar.jl
+julia --startup-file=no -t 8 julia/lerp_predict_k.jl
+julia --startup-file=no -t 8 julia/growing_fold.jl
+julia --startup-file=no -t 8 julia/adaptive_fold.jl
+julia --startup-file=no -t 8 julia/transpose_reuse.jl
+julia --startup-file=no -t 8 julia/mccm_3d.jl
+julia --startup-file=no -t 8 julia/fold_limits.jl
 ```
 
 Julia 版利用结晶网络的单调性质做了三项优化（详见 `julia/mccm_fast.jl` 文件头）：
@@ -131,6 +142,7 @@ Julia 版利用结晶网络的单调性质做了三项优化（详见 `julia/mcc
 - 自适应折叠: [`docs/ADAPTIVE_FOLD.zh-CN.md`](docs/ADAPTIVE_FOLD.zh-CN.md) · [English](docs/ADAPTIVE_FOLD.en.md)
 - 转置复用: [`docs/TRANSPOSE_REUSE.zh-CN.md`](docs/TRANSPOSE_REUSE.zh-CN.md) · [English](docs/TRANSPOSE_REUSE.en.md)
 - 3D 生成: [`docs/MCCM_3D.zh-CN.md`](docs/MCCM_3D.zh-CN.md) · [English](docs/MCCM_3D.en.md)
+- 折叠上限: [`docs/FOLD_LIMITS.zh-CN.md`](docs/FOLD_LIMITS.zh-CN.md) · [English](docs/FOLD_LIMITS.en.md)
 
 ## 许可证
 
