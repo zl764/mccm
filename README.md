@@ -66,7 +66,8 @@ mccm/
 │   ├── FOLD_LIMITS.zh-CN.md    折叠的上限在哪
 │   └── *.en.md                 上述九份文档的英文版
 └── examples/
-    ├── crystal_growth.py       Manim：枝晶 / 多晶 / 对照动画
+    ├── crystal_growth.py       Manim：枝晶 / 多晶 / 对照动画（2D）
+    ├── crystal_3d.py           Manim：3D 体素结晶生长（折叠后渲染，省 8× 对象）
     └── lerp_discrete.py        离散线性插值（对照 C 的 `i/n` 采样）
 ```
 
@@ -90,6 +91,10 @@ julia --startup-file=no -t 8 julia/adaptive_fold.jl
 julia --startup-file=no -t 8 julia/transpose_reuse.jl
 julia --startup-file=no -t 8 julia/mccm_3d.jl
 julia --startup-file=no -t 8 julia/fold_limits.jl
+julia --startup-file=no -t 8 julia/transpose_vs_fold.jl
+
+# 3D 动画（需从 manimations/ 目录运行）
+manim -pql examples/crystal_3d.py Crystal3DStill
 ```
 
 Julia 版利用结晶网络的单调性质做了三项优化（详见 `julia/mccm_fast.jl` 文件头）：
