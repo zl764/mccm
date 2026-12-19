@@ -66,11 +66,12 @@ mccm/
 │   ├── FOLD_LIMITS.en.md         Does folding have a limit?
 │   └── *.zh-CN.md                Chinese versions of all nine documents
 └── examples/
-    ├── crystal_growth.py         Manim: dendrite / polycrystal / comparison animations
+    ├── crystal_growth.py         Manim: dendrite / polycrystal / comparison animations (2D)
+    ├── crystal_3d.py             Manim: 3D voxel crystal growth (rendered after folding, 8× fewer objects)
     └── lerp_discrete.py          Discrete linear interpolation (cf. C's `i/n` sampling)
 ```
 
-> All six detailed documents are available in both English (`.en.md`) and Chinese (`.zh-CN.md`).
+> All nine detailed documents are available in both English (`.en.md`) and Chinese (`.zh-CN.md`).
 > `docs/OVERVIEW.en.md` is the single entry point indexing the whole exploration.
 
 ## Reproduction
@@ -92,6 +93,10 @@ julia --startup-file=no -t 8 julia/adaptive_fold.jl
 julia --startup-file=no -t 8 julia/transpose_reuse.jl
 julia --startup-file=no -t 8 julia/mccm_3d.jl
 julia --startup-file=no -t 8 julia/fold_limits.jl
+julia --startup-file=no -t 8 julia/transpose_vs_fold.jl
+
+# 3D animation (run from the manimations/ directory)
+manim -pql examples/crystal_3d.py Crystal3DStill
 ```
 
 The Julia implementation exploits three properties of the crystal network (see the header of `julia/mccm_fast.jl`):
