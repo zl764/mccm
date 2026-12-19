@@ -45,9 +45,21 @@ mccm/
 ├── crystal_fade_undo.py        撤销语义对并发的影响（淡出 vs 硬删除）
 ├── julia/
 │   ├── mccm_fast.jl            Julia 高性能实现（增量 owner + 单调剪枝 + lerp 预测）
-│   └── run_experiment.jl       正确性 / 加速比 / 剪枝 / lerp 实测
-├── docs/
-│   └── MODEL.zh-CN.md          完整形式化模型（定义 / 不变量 / 定理 / 边界 / 相关工作）
+│   ├── run_experiment.jl       正确性 / 加速比 / 剪枝 / lerp 实测
+│   ├── fold_large.jl           折叠（降采样）正确性 + 内存/耗时（N=2000/4000）
+│   ├── fold_kstar.jl           折叠后最优并行节点数 K* 扫描 + 折叠链
+│   ├── lerp_predict_k.jl       用 lerp + 网络性质预测 K*
+│   ├── growing_fold.jl         持续生长：折叠 vs 预测 K* 的长期表现
+│   ├── adaptive_fold.jl        自适应折叠（亮处 / 暗处）
+│   └── transpose_reuse.jl      转置复用晶格：同构性与边界
+├── docs/                       每份文档均有 .en.md 与 .zh-CN.md 中英双版
+│   ├── OVERVIEW.zh-CN.md       探索总览（23 个追问 / 三条主线 / 决策指南）
+│   ├── MODEL.zh-CN.md          完整形式化模型（定义 / 不变量 / 定理 / 边界 / 相关工作）
+│   ├── FOLDING.zh-CN.md        折叠与 K* 实验发现
+│   ├── GROWING.zh-CN.md        持续生长实验
+│   ├── ADAPTIVE_FOLD.zh-CN.md  亮暗自适应折叠
+│   ├── TRANSPOSE_REUSE.zh-CN.md 转置复用实验
+│   └── *.en.md                 上述六份文档的英文版
 └── examples/
     ├── crystal_growth.py       Manim：枝晶 / 多晶 / 对照动画
     └── lerp_discrete.py        离散线性插值（对照 C 的 `i/n` 采样）
@@ -110,7 +122,12 @@ Julia 版利用结晶网络的单调性质做了三项优化（详见 `julia/mcc
 
 - GitHub: https://github.com/zl764/mccm
 - Gitee 镜像: https://gitee.com/z_1234987/mccm
-- 探索总览: [`docs/OVERVIEW.zh-CN.md`](docs/OVERVIEW.zh-CN.md)
+- 探索总览: [`docs/OVERVIEW.zh-CN.md`](docs/OVERVIEW.zh-CN.md) · [English](docs/OVERVIEW.en.md)
+- 形式化模型: [`docs/MODEL.zh-CN.md`](docs/MODEL.zh-CN.md) · [English](docs/MODEL.en.md)
+- 折叠与 K\*: [`docs/FOLDING.zh-CN.md`](docs/FOLDING.zh-CN.md) · [English](docs/FOLDING.en.md)
+- 持续生长: [`docs/GROWING.zh-CN.md`](docs/GROWING.zh-CN.md) · [English](docs/GROWING.en.md)
+- 自适应折叠: [`docs/ADAPTIVE_FOLD.zh-CN.md`](docs/ADAPTIVE_FOLD.zh-CN.md) · [English](docs/ADAPTIVE_FOLD.en.md)
+- 转置复用: [`docs/TRANSPOSE_REUSE.zh-CN.md`](docs/TRANSPOSE_REUSE.zh-CN.md) · [English](docs/TRANSPOSE_REUSE.en.md)
 
 ## 许可证
 
