@@ -70,13 +70,13 @@ def fold3(shells, n, f):
 GRAIN_COLORS = [BLUE_C, YELLOW_C, TEAL_C, PURPLE_C]
 
 
-def voxel_pos(i, j, k, n, scale=0.42):
+def voxel_pos(i, j, k, n, scale=0.70):
     return np.array([(i - (n - 1) / 2) * scale,
                      (j - (n - 1) / 2) * scale,
                      (k - (n - 1) / 2) * scale])
 
 
-def make_voxel(i, j, k, n, color, boundary=False, scale=0.42):
+def make_voxel(i, j, k, n, color, boundary=False, scale=0.70):
     size = scale * 0.85
     cube = Cube(side_length=size, fill_color=color, fill_opacity=0.88,
                 stroke_color=WHITE if boundary else color,
@@ -111,49 +111,87 @@ class Crystal3DStill(ThreeDScene):
             cores.add(s)
 
         self.add(voxels, cores)
-        self.begin_ambient_camera_rotation(rate=0.12)
-        self.wait(3)
+        self.begin_ambient_camera_rotation(rate=0.1)
+        self.wait(6)
         self.stop_ambient_camera_rotation()
 
 
 class Crystal3DGrowth(ThreeDScene):
-    """折叠后生长：逐层推进 + 晶界脉冲 + 相机旋转。"""
+    """完整叙事的 3D 生长：阶段字幕 + 逐层推进 + 晶界脉冲 + 多圈旋转 + 定格。"""
     def construct(self):
         self.set_camera_orientation(phi=70 * DEGREES, theta=40 * DEGREES)
 
-        title = Text("3D Crystal Growth — folded f=2, owner = argmin(d, id)",
-                     font_size=24, color=WHITE)
+        # ---- 标题与阶段字幕 ----
+        title = Text("3D Crystal Growth — MCCM", font_size=32, color=WHITE)
         title.to_edge(UP)
-        self.add_fixed_in_frame_mobjects(title)
+        subtitle = Text("monotonicity + spatial partition + deterministic arbitration",
+                        font_size=18, color=GREY_B)
+        subtitle.next_to(title, DOWN, buff=0.12)
+        self.add_fixed_in_frame_mobjects(title, subtitle)
+        self.play(Write(title), FadeIn(subtitle, shift=UP * 0.1), run_time=1.5)
+        self.wait(0.6)
 
-        n = 6; f = 2
+        # 阶段提示（固定在画面左下）
+        stage = Text("", font_size=20, color=YELLOW_C)
+        stage.to_corner(DL)
+        self.add_fixed_in_frame_mobjects(stage)
+
+        # ---- 用更大网格：8³ → 折叠 f=2 → 4³ = 64 单元，shell 更多 ----
+        n = 8; f = 2
         shells, centers = build_crystal(n)
         folded, Nf = fold3(shells, n, f)
+        total_cells = n ** 3
+        folded_cells = Nf ** 3
 
+        # 阶段 1：晶核
+        stage.become(Text("1. Nuclei appear", font_size=20, color=YELLOW_C).to_corner(DL))
         cores = VGroup()
         for c in centers:
-            s = Sphere(radius=0.13, fill_color=YELLOW_C, fill_opacity=1.0)
+            s = Sphere(radius=0.16, fill_color=YELLOW_C, fill_opacity=1.0)
             s.move_to(voxel_pos(c[0] // f, c[1] // f, c[2] // f, Nf))
             cores.add(s)
-        self.play(LaggedStart(*[FadeIn(c, scale=0.4) for c in cores],
-                              lag_ratio=0.15), run_time=0.8)
+        self.play(LaggedStart(*[FadeIn(c, scale=0.3) for c in cores],
+                              lag_ratio=0.25), run_time=1.8)
+        self.wait(0.8)
 
-        for d in sorted(folded):
+        # 阶段 2：逐层生长（每层放慢）
+        stage.become(Text("2. Grow: owner = argmin(distance, id)",
+                          font_size=20, color=YELLOW_C).to_corner(DL))
+        all_voxels = VGroup()
+        shells_sorted = sorted(folded)
+        for si, d in enumerate(shells_sorted):
             voxels_here = VGroup()
             for (i, j, k, gid, boundary) in folded[d]:
                 voxels_here.add(make_voxel(i, j, k, Nf, GRAIN_COLORS[gid % 4], boundary))
-            self.play(LaggedStart(*[FadeIn(v, scale=0.4) for v in voxels_here],
-                                  lag_ratio=0.08), run_time=0.5)
+            all_voxels.add(*voxels_here)
+            self.play(LaggedStart(*[FadeIn(v, scale=0.5) for v in voxels_here],
+                                  lag_ratio=0.12), run_time=1.1)
+        self.wait(0.8)
 
-        self.begin_ambient_camera_rotation(rate=0.15)
+        # 阶段 3：晶界高亮
+        stage.become(Text("3. Grain boundaries (white edges)",
+                          font_size=20, color=YELLOW_C).to_corner(DL))
         boundary_group = VGroup()
         for d in sorted(folded):
             for (i, j, k, gid, boundary) in folded[d]:
                 if boundary:
                     boundary_group.add(make_voxel(i, j, k, Nf, GRAIN_COLORS[gid % 4], True))
+        self.begin_ambient_camera_rotation(rate=0.12)
         if len(boundary_group) > 0:
-            self.play(Indicate(boundary_group, scale_factor=1.15), run_time=1.0)
-        self.wait(1.5)
+            self.play(Indicate(boundary_group, scale_factor=1.25), run_time=1.8)
+            self.play(Indicate(boundary_group, scale_factor=1.15), run_time=1.5)
+        self.wait(1.0)
+
+        # 阶段 4：旋转展示 + 折叠信息
+        stage.become(Text(f"4. Folded f={f}: {total_cells} → {folded_cells} cells ({f**3}× less)",
+                          font_size=20, color=YELLOW_C).to_corner(DL))
+        self.wait(4.0)   # 让相机转过大半圈
+        self.stop_ambient_camera_rotation()
+
+        # 结尾：淡出字幕，定格晶体
+        self.play(FadeOut(title), FadeOut(subtitle), FadeOut(stage), run_time=1.0)
+        self.begin_ambient_camera_rotation(rate=0.06)
+        self.wait(3.0)
         self.stop_ambient_camera_rotation()
 
 
